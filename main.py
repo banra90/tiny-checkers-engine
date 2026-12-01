@@ -47,14 +47,14 @@ Z=[]
 x=123456789
 for i in range(160):
  x=(x*1103515245+12345)&0x7FFFFFFF;Z.append(x)
-M=10**6;I=10**9;A=100
+M=10**6;I=10**9;A=100;KV=130
 def ev(bd,us):
  m=q=n=0
  for s in range(32):
   p=bd[s]
   if p:
    n+=1;w=1 if p<3 else -1
-   m+=w*(A if p%2 else 130);q+=w*((P if p%2 else K)[s if p<3 else 31-s])
+   m+=w*(A if p%2 else KV);q+=w*((P if p%2 else K)[s if p<3 else 31-s])
  v=m+q+int(m*(24-n)/96)
  return v if not us else -v
 class Sr:
@@ -109,15 +109,16 @@ class Sr:
    if c>b:b=c;tm=m
    if c>al:
     al=c;f=0
-    if al>=be:f=1;break
+    if al>=be:
+     f=1;break
   if len(s.t)<3e5:s.t[z]=(b,d,f,tm)
   return b
  def od(s,bd,ms,tm=None):
   def k(m):
    if m is tm:return -3
    if not m[1]:return 5
-   v=m[2]*(130-A)
-   for t in m[1]:v+=130 if bd[t]%2<1 else A
+   v=m[2]*(KV-A)
+   for t in m[1]:v+=KV if bd[t]%2<1 else A
    return -v
   return sorted(ms,key=k)
 def mk(bd,m,u):
@@ -153,4 +154,4 @@ def main():
   if G["status"]=="done":break
   while G["status"]=="your_move":
    G=po("/move",{"game":G["game"],"move":mv(G)})
-main()
+if __name__=="__main__":main()
