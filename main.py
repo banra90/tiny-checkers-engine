@@ -1,4 +1,4 @@
-import json,os,sys,urllib.request as U
+import json,os,urllib.request as U
 E=os.environ.get("MAKEFUN_ENV_URL","http://env:8080")
 DR=(1,1,-1,-1);DF=(-1,1,-1,1)
 S=[-1]*128;J=[-1]*128
@@ -48,7 +48,7 @@ x=123456789
 for i in range(160):
  x=(x*1103515245+12345)&0x7FFFFFFF;Z.append(x)
 M=10**6;I=10**9;A=100;KV=130
-def ev(bd,us):
+def ev(bd,us,y=0):
  m=q=n=0
  for s in range(32):
   p=bd[s]
@@ -56,7 +56,7 @@ def ev(bd,us):
    n+=1;w=1 if p<3 else -1
    m+=w*(A if p%2 else KV);q+=w*((P if p%2 else K)[s if p<3 else 31-s])
  v=m+q+int(m*(24-n)/96)
- return v if not us else -v
+ return v+3*y if not us else 3*y-v
 class Sr:
  def __init__(s,d):s.d=d;s.n=0;s.l=0;s.a=0;s.t={};s.u=[]
  def go(s,bd,us,Q,pl):
@@ -98,7 +98,7 @@ class Sr:
     if f==1 and e[0]>=be:return e[0]
     if f==2 and e[0]<=al:return e[0]
    tm=e[3]
-  if d<1 and not cp:return ev(bd,us)
+  if d<1 and not cp:return ev(bd,us,len(ms))
   ms=s.od(bd,ms,tm)
   b=-I;f=2
   for m in ms:
